@@ -1,0 +1,38 @@
+{
+  "name": "ranking",
+  "description": "Deterministically validate and rank contact candidates; return best verified contact or null.",
+  "parameters": {
+    "target_company": { "type": "string" },
+    "company_aliases": { "type": "array" },
+    "allowed_countries": { "type": "array" },
+    "require_current_company_match": { "type": "boolean" },
+    "min_seniority": { "type": "string" },
+    "strict": { "type": "boolean" },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["profile_url", "name", "serp_url", "query_context"],
+        "properties": {
+          "profile_url": { "type": "string" },
+          "serp_url": { "type": "string" },
+          "name": { "type": "string" },
+          "serp_title": { "type": ["string", "null"] },
+          "serp_snippet": { "type": ["string", "null"] },
+          "source": { "type": "string" },
+          "query_context": {
+            "type": "object",
+            "properties": {
+              "target_company": { "type": "string" },
+              "allowed_country": { "type": "string" },
+              "role_query": { "type": "string" },
+              "search_query": { "type": "string" }
+            }
+          },
+          "extracted": { "type": "object" },
+          "evidence": { "type": "object" }
+        }
+      }
+    }
+  }
+}

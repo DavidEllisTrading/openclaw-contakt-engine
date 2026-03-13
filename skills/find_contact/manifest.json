@@ -1,0 +1,14 @@
+{
+  "name": "find_contac",
+  "description": "Extractor/orchestrator: discover candidates with evidence and delegate strict validation to ranking skill.",
+  "parameters": {
+    "target_company": { "type": "string" },
+    "allowed_countries": { "type": "array" },
+    "require_current_company_match": { "type": "boolean" },
+    "min_seniority": { "type": "string" },
+    "role_families": { "type": "array" },
+    "max_candidates": { "type": "number" },
+    "strict": { "type": "boolean" },
+    "company_aliases": { "type": "array" }
+  }
+}
